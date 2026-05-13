@@ -40,6 +40,7 @@ flowchart LR
 - [Tech stack](#tech-stack)
 - [License](#license)
 - [🗺️ Repository map](#️-repository-map)
+- [📊 Code composition](#-code-composition)
 
 ## Generation pipeline (algorithm)
 
@@ -187,4 +188,18 @@ mindmap
       README.md
       pyproject.toml
       requirements.txt
+```
+
+
+## 📊 Code composition
+
+File-type breakdown of source under this repo (skips `.git`, `node_modules`, build caches, lockfiles).
+
+```mermaid
+pie showData title File-type composition of synthdata-forge (25 files)
+    "Python" : 16
+    "Text" : 6
+    "Other" : 1
+    "TOML" : 1
+    "Markdown" : 1
 ```
