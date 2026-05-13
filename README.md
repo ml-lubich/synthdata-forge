@@ -31,12 +31,60 @@ flowchart LR
 ## Table of contents
 
 - [Architecture](#architecture)
+- [Generation pipeline (algorithm)](#generation-pipeline-algorithm)
+- [Audit sequence](#audit-sequence)
 - [Quick start](#quick-start)
 - [CLI options](#cli-options)
 - [Project layout](#project-layout)
 - [Testing](#testing)
 - [Tech stack](#tech-stack)
 - [License](#license)
+
+## Generation pipeline (algorithm)
+
+```mermaid
+flowchart LR
+    A([synthdata-forge --domain X])
+    B["Architect agent<br/>design JSON schema"]
+    C["Generator agent<br/>produce CSV rows"]
+    D["Auditor agent<br/>nulls / types / leakage"]
+    E{"audit pass?"}
+    F["Reporter agent<br/>compile report.md"]
+    G["write dataset.csv<br/>+ report.md"]
+    H["feedback to Generator<br/>regenerate failing rows"]
+    Z([done])
+    A --> B --> C --> D --> E
+    E -- yes --> F --> G --> Z
+    E -- no  --> H --> C
+```
+
+## Audit sequence
+
+```mermaid
+sequenceDiagram
+    participant U as user
+    participant CLI as synthdata-forge
+    participant ARCH as Architect
+    participant GEN as Generator
+    participant AUD as Auditor
+    participant REP as Reporter
+    participant MM as MiniMax
+
+    U->>CLI: --domain --rows --columns
+    CLI->>ARCH: design schema
+    ARCH->>MM: chat
+    MM-->>ARCH: schema JSON
+    CLI->>GEN: generate(schema)
+    GEN->>MM: chat
+    MM-->>GEN: CSV rows
+    CLI->>AUD: validate(rows, schema)
+    AUD->>MM: chat
+    MM-->>AUD: findings
+    CLI->>REP: report(findings)
+    REP->>MM: chat
+    MM-->>REP: markdown
+    REP-->>U: dataset.csv + report.md
+```
 
 ## Architecture
 
