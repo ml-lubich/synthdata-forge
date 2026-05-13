@@ -39,6 +39,7 @@ flowchart LR
 - [Testing](#testing)
 - [Tech stack](#tech-stack)
 - [License](#license)
+- [🗺️ Repository map](#️-repository-map)
 
 ## Generation pipeline (algorithm)
 
@@ -155,3 +156,35 @@ pyproject.toml            # package metadata + scripts
 ## License
 
 MIT
+
+
+## 🗺️ Repository map
+
+Top-level layout of `synthdata-forge` rendered as a Mermaid mindmap (auto-generated from the on-disk tree).
+
+```mermaid
+mindmap
+  root((synthdata-forge))
+    synthdata_forge/
+      __init__.py
+      agents
+      cli.py
+      crew.py
+      tasks
+      tools
+    synthdata_forge.egg-info/
+      PKG-INFO
+      SOURCES.txt
+      dependency_links.txt
+      entry_points.txt
+      requires.txt
+      top_level.txt
+    tests/
+      __init__.py
+      test_agents.py
+      test_tools.py
+    files
+      README.md
+      pyproject.toml
+      requirements.txt
+```
